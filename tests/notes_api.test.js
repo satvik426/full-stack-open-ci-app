@@ -41,6 +41,15 @@ describe('notes API', () => {
     assert.strictEqual(all.body.length, 3)
   })
 
+  test('updates an existing note', async () => {
+    const res = await api
+      .put('/api/notes/1')
+      .send({ important: false })
+      .expect(200)
+
+    assert.strictEqual(res.body.important, false)
+  })
+
   test('deletes a note by id', async () => {
     await api.delete('/api/notes/1').expect(204)
     const all = await api.get('/api/notes').expect(200)
