@@ -42,6 +42,21 @@ app.post('/api/notes', (req, res) => {
   res.status(201).json(note)
 })
 
+app.put('/api/notes/:id', (req, res) => {
+  const existing = notes.find((note) => note.id === req.params.id)
+  if (!existing) {
+    return res.status(404).end()
+  }
+
+  const updated = {
+    ...existing,
+    content: req.body.content !== undefined ? req.body.content : existing.content,
+    important: req.body.important !== undefined ? Boolean(req.body.important) : existing.important,
+  }
+  notes = notes.map((note) => (note.id === req.params.id ? updated : note))
+  res.json(updated)
+})
+
 app.delete('/api/notes/:id', (req, res) => {
   notes = notes.filter((note) => note.id !== req.params.id)
   res.status(204).end()
